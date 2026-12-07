@@ -4,56 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spiritual Note</title>
+<script>try{var _c=JSON.parse(localStorage.getItem("sn1")||"{}").cfg||{};document.documentElement.setAttribute("data-theme",_c.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#6b1a2a">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f1e6;--card:#fffdf8;--ink:#2b1a1d;--mute:#7a6a66;--wine:#6b1a2a;--gold:#b8891a;--line:#e3d6bf;--ok:#2f6b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93}}
-:root[data-theme="dark"]{--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93}
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-input,textarea{-webkit-user-select:text;user-select:text}
+:root{--bg:#f7f1e6;--card:#fffdf8;--ink:#2b1a1d;--mute:#7a6a66;--wine:#6b1a2a;--gold:#8f6a0c;--fill:#6b1a2a;--line:#e3d6bf;--ok:#2f6b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93;--fill:#8c2a3d}}
+:root[data-theme="dark"]{--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93;--fill:#8c2a3d}
+*{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7;max-width:640px;margin:0 auto;padding:14px 14px 90px}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7;max-width:640px;margin:0 auto;padding:14px 14px 96px}
 h1{font-family:Amiri,serif;font-size:30px;margin:6px 0 0;color:var(--wine);text-align:center}
 .sub{text-align:center;color:var(--mute);font-size:13px;margin:0 0 12px}
 .eph{background:var(--wine);color:#fff;border-radius:14px;padding:14px 16px;text-align:center;font-family:Amiri,serif;font-size:19px;border:2px solid var(--gold)}
 .eph small{display:block;font-family:Cairo,sans-serif;font-size:12px;opacity:.85}
 :root[data-theme="dark"] .eph,.eph{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eph{background:#4a1520}}
+:root[data-theme="dark"] .eph{background:#4a1520}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
-.verse{font-family:Amiri,serif;font-size:21px;line-height:1.9}
-.ref{color:var(--gold);font-weight:700;font-size:14px}
-.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;background:transparent;width:100%;font:inherit;color:inherit;text-align:right}
+.verse{font-family:Amiri,serif;font-size:21px;line-height:1.9;margin-top:4px}
+.ref{color:var(--gold);font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mini-btn{border:1px solid var(--line);background:var(--bg);color:var(--wine);border-radius:8px;padding:6px 12px;min-height:36px;font:inherit;font-size:13px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;background:transparent;width:100%;font:inherit;color:inherit;text-align:right;transition:border-color .2s}
 .row .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);display:grid;place-items:center;font-size:16px;flex:none}
 .row.on{border-color:var(--ok)}.row.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
-textarea{resize:none;height:96px;overflow-y:auto}
+textarea{resize:none;height:90px;overflow-y:auto}
 input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px}
-label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
-.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
-.tabs button{flex:1;max-width:150px;border:0;background:transparent;font:inherit;color:var(--mute);padding:6px 4px;border-radius:10px;font-size:13px}
+label{font-size:14px;color:var(--mute);display:block;margin-top:10px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;z-index:10}
+.tabs button{flex:1;max-width:150px;border:0;background:transparent;font:inherit;color:var(--mute);padding:6px 4px;border-radius:10px;font-size:13px;cursor:pointer}
 .tabs button.on{color:var(--wine);background:var(--bg);font-weight:700}
 .tabs span{display:block;font-size:20px;line-height:1.2}
 .wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:330px;text-align:center}
-th,td{border:1px solid var(--line);padding:6px 4px;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 4px;font-size:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 th{color:var(--wine)}
-td.d{text-align:right;font-weight:600;white-space:nowrap}
+td.d{text-align:right;font-weight:600;white-space:nowrap;cursor:pointer}
+td.d:hover{text-decoration:underline}
 td.today{background:rgba(184,137,26,.12)}
-.t{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#fff;font-size:16px}
+.t{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#fff;font-size:16px;cursor:pointer}
 .t.on{background:var(--ok);border-color:var(--ok)}
+.t:disabled{opacity:.3;border-color:var(--mute);cursor:not-allowed}
 .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.nav button,.btn{border:1px solid var(--wine);background:transparent;color:var(--wine);border-radius:10px;padding:6px 12px;font:inherit}
-.credit{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.nav button,.btn{border:1px solid var(--wine);background:transparent;color:var(--wine);border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.btn.fill{background:var(--fill);color:#fff}
+.credit{font-size:12px;color:var(--mute);text-align:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
 .big{font-size:15px;font-weight:700;color:var(--wine)}
+.coptic{font-size:14px;color:var(--gold);font-weight:600;margin-top:2px}
+.badge{display:inline-block;background:rgba(184,137,26,.15);color:var(--wine);border:1px solid var(--gold);border-radius:8px;padding:2px 8px;font-size:12px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat-box b{display:block;color:var(--wine);font-size:14px}
+.stat-box small{color:var(--mute);font-size:13px;display:block;margin:2px 0 6px}
+.field-row{display:flex;gap:6px;align-items:center}
+.field-row input{flex:1}
+.wa-btn{margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--ok);color:var(--ok);background:transparent;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:30}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:16px;width:100%;max-width:440px;max-height:85vh;overflow-y:auto}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--fill);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;z-index:40;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.duo .card{margin-top:0;text-align:center}
+.duo .lbl{font-size:13px;color:var(--mute)}.duo .num{font-size:30px;font-weight:700;color:var(--wine);line-height:1.3}.duo .msg{font-size:12px;color:var(--mute)}
+.alr{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--wine)}
+.alr.warn{border-color:var(--gold);background:rgba(184,137,26,.12)}
+.alr.urgent{background:var(--fill);color:#fff;border-color:var(--fill);font-weight:700}
+.rem{display:flex;align-items:center;gap:8px;margin-top:8px}.rem span{flex:1;font-size:14px}.rem input{width:112px;margin:0}.rem .mini-btn{min-width:78px}
+.mini-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}:root[data-theme="dark"] .mini-btn.on{color:#1c1214}
+.arch-item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.note-view{white-space:pre-wrap;color:var(--mute);font-size:14px}
 [hidden]{display:none!important}
 input[readonly]{opacity:.75;border-style:dashed}
-.thb{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
-:root[data-theme="dark"] .eph{background:#4a1520}
 </style>
 </head>
 <body>
@@ -62,24 +87,75 @@ input[readonly]{opacity:.75;border-style:dashed}
 <div class="eph">«فَانْظُرُوا كَيْفَ تَسْلُكُونَ بِالتَّدْقِيقِ، لاَ كَجُهَلاَءَ بَلْ كَحُكَمَاءَ»<small>أف 5 : 15</small></div>
 
 <section id="p-today">
-  <div class="card"><div class="ref">آية اليوم · <span id="vref"></span></div><div class="verse" id="vtxt"></div></div>
-  <div class="card"><div class="big" id="tdate"></div>
+  <div class="card">
+    <div class="ref"><span>آية اليوم · <span id="vref"></span></span></div>
+    <div class="verse" id="vtxt"></div>
+  </div>
+
+  <div class="duo">
+    <div class="card"><div class="lbl">الإنجاز اليومي</div><div class="num" id="dn">0/4</div><div class="bar"><i id="bar1"></i></div><div class="msg" id="msg"></div></div>
+    <div class="card"><div class="lbl">أيام متتالية مكتملة</div><div class="num" id="sn">0</div><div class="msg" id="streak"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="big" id="tdate"></div>
+    <div class="coptic" id="cdate"></div>
+    <div id="fast-badge"></div>
+
     <button class="row" data-k="m"><span class="box"></span>صلّيت صلاة باكر</button>
     <button class="row" data-k="v"><span class="box"></span>صلّيت صلاة الغروب</button>
     <button class="row" data-k="n"><span class="box"></span>صلّيت صلاة النوم</button>
     <button class="row" data-k="b"><span class="box"></span>قرأت من الكتاب المقدس</button>
+
+
     <label>قرأت إصحاح / فصل</label><input id="ch" placeholder="مثال: يوحنا 3">
     <label>ملاحظة روحية أو طلبة</label><textarea id="note" rows="3" placeholder="اكتب اللي لمس قلبك النهارده"></textarea>
   </div>
-  <div class="card"><div class="big" id="msg"></div><div class="bar"><i id="bar1"></i></div><div id="streak" style="font-size:13px;color:var(--mute)"></div></div>
+
+  <div class="card">
+    <div class="big">الاعتراف والتناول</div>
+    <div class="grid2">
+      <div class="stat-box">
+        <b>✝️ آخر اعتراف</b>
+        <small id="conf-txt">لم يُسجّل بعد</small>
+        <input type="date" id="conf-d" aria-label="تاريخ الاعتراف">
+        <button class="mini-btn" id="log-conf">سجّل (النهارده أو التاريخ المختار)</button>
+      </div>
+      <div class="stat-box">
+        <b>آخر تناول</b>
+        <small id="comm-txt">لم يُسجّل بعد</small>
+        <input type="date" id="comm-d" aria-label="تاريخ التناول">
+        <button class="mini-btn" id="log-comm">سجّل (النهارده أو التاريخ المختار)</button>
+      </div>
+    </div>
+    <div id="sac-alert" style="font-size:12px;color:var(--wine);margin-top:8px"></div>
+  </div>
+
 </section>
 
 <section id="p-week" hidden>
   <div class="card">
-    <div class="nav"><button id="nx">‹ الأسبوع اللي بعده</button><button id="pv">الأسبوع اللي فات ›</button></div>
+    <div class="nav"><button id="pv">‹ الأسبوع اللي فات</button><button id="nx">الأسبوع اللي بعده ›</button></div>
     <div class="big" id="wrange" style="text-align:center;margin-top:8px"></div>
     <div class="bar"><i id="bar2"></i></div>
+    <p style="font-size:12px;color:var(--mute);text-align:center;margin:4px 0 8px">💡 اضغط على اسم اليوم لعرض الإصحاح والملاحظة الروحية</p>
     <div class="wrap"><table><thead><tr><th>اليوم</th><th>🌅 باكر</th><th>🌇 الغروب</th><th>🌙 النوم</th><th>📖 الكتاب</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <button class="btn fill" id="share-rep" style="margin-top:12px;width:100%">💬 مشاركة ملخص الأسبوع مع أب الاعتراف (واتساب)</button>
+    <button class="btn" id="share-wa" style="margin-top:8px;width:100%">💬 إرسال الملخص لخادم الأسرة على واتساب</button>
+  </div>
+</section>
+
+<section id="p-arch" hidden>
+  <div class="card">
+    <div class="big">الأرشيف</div>
+    <label>ارجع لتاريخ فات وشوف كنت كاتب إيه</label>
+    <input type="date" id="arch-d">
+    <div id="arch-day" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <div class="big">كل الأيام اللي فيها إصحاح أو ملاحظة</div>
+    <div id="arch-list"></div>
+    <button class="btn" id="arch-more" hidden style="margin-top:10px;width:100%">عرض المزيد</button>
   </div>
 </section>
 
@@ -88,65 +164,461 @@ input[readonly]{opacity:.75;border-style:dashed}
     <label>الاسم</label><input data-me="name">
     <label>اسم الأسرة</label><input data-me="fam">
     <label>خادم الأسرة</label><input data-me="serv">
+    <label>موبايل خادم الأسرة</label>
+    <div class="field-row"><input data-me="serv_mob" inputmode="tel" placeholder="01xxxxxxxxx"><a class="wa-btn" id="wa-serv" hidden target="_blank" rel="noopener">واتساب</a></div>
     <label>أب الاعتراف</label><input data-me="conf">
+    <label>موبايل أب الاعتراف</label>
+    <div class="field-row"><input data-me="conf_mob" inputmode="tel" placeholder="01xxxxxxxxx"><a class="wa-btn" id="wa-conf" hidden target="_blank" rel="noopener">واتساب</a></div>
     <label>تاريخ الميلاد</label><input data-me="bd" placeholder="يوم / شهر / سنة">
     <label>تليفون</label><input data-me="tel" inputmode="tel">
-    <label>موبايل</label><input data-me="mob" inputmode="tel">
     <label>السنة الدراسية أو الوظيفة</label><input data-me="job">
     <label>العنوان</label><input data-me="addr">
+
     <button class="btn" id="th" style="margin-top:14px;display:block;width:100%">المظهر الداكن</button>
     <button class="btn" id="edit" style="margin-top:10px;display:block;width:100%">تعديل البيانات</button>
-    <div class="credit">تم إنشاؤه بواسطة مدرسة آرشي انجيلوس للألحان واللغة القبطية<br>كنيسة السيدة العذراء مريم ورئيس الملائكة الجليل ميخائيل والشهيد ونس بالخصوص<br>تحت إشراف الآباء: أبونا أيوب عبيد، أبونا يونان أرتين، أبونا داود رشاد</div>
   </div>
+
+  <div class="card">
+    <div class="big">التذكيرات والنسخ الاحتياطي</div>
+    <div class="rem" data-rm="m"><span>🌅 صلاة باكر</span><input type="time" value="09:00" aria-label="وقت تذكير باكر"><button class="mini-btn"></button></div>
+    <div class="rem" data-rm="v"><span>🌇 صلاة الغروب</span><input type="time" value="17:00" aria-label="وقت تذكير الغروب"><button class="mini-btn"></button></div>
+    <div class="rem" data-rm="n"><span>🌙 صلاة النوم</span><input type="time" value="21:00" aria-label="وقت تذكير النوم"><button class="mini-btn"></button></div>
+    <div id="rem-status" style="font-size:12px;color:var(--mute);margin-top:8px">التذكير بيظهر لما التطبيق يكون شغّال أو في الخلفية، والمتصفح ممكن يوقفه لو اتقفل. وبيتخطّى التذكير لو سجّلت الصلاة فعلًا.</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <button class="btn" id="exp-btn">💾 تصدير نسخة</button>
+      <button class="btn" id="imp-btn">📂 استعادة نسخة</button>
+      <input type="file" id="imp-file" accept=".json" hidden>
+    </div>
+  </div>
+
+  <div class="credit">تم إنشاؤه بواسطة مدرسة آرشي انجيلوس للألحان واللغة القبطية<br>كنيسة السيدة العذراء مريم ورئيس الملائكة الجليل ميخائيل والشهيد ونس بالخصوص<br>تحت إشراف الآباء: أبونا أيوب عبيد، أبونا يونان أرتين، أبونا داود</div>
 </section>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="big" id="m-title"></div>
+      <button class="mini-btn" id="m-close">✕ إغلاق</button>
+    </div>
+    <div id="m-body" style="margin-top:10px;font-size:14px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <nav class="tabs">
   <button data-t="today" class="on"><span>🕊️</span>النهارده</button>
   <button data-t="week"><span>📅</span>الجدول</button>
+  <button data-t="arch"><span>🗂️</span>الأرشيف</button>
   <button data-t="me"><span>👤</span>بياناتي</button>
 </nav>
 
 <script>
-var V=[["مز 119 : 105","سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي."],["مز 23 : 1","الرَّبُّ رَاعِيَّ فَلاَ يُعْوِزُنِي شَيْءٌ."],["في 4 : 13","أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي."],["يو 3 : 16","لأَنَّهُ هكَذَا أَحَبَّ اللهُ الْعَالَمَ حَتَّى بَذَلَ ابْنَهُ الْوَحِيدَ، لِكَيْ لاَ يَهْلِكَ كُلُّ مَنْ يُؤْمِنُ بِهِ، بَلْ تَكُونُ لَهُ الْحَيَاةُ الأَبَدِيَّةُ."],["أم 3 : 5","تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لاَ تَعْتَمِدْ."],["مت 6 : 33","لكِنِ اطْلُبُوا أَوَّلاً مَلَكُوتَ اللهِ وَبِرَّهُ، وَهذِهِ كُلُّهَا تُزَادُ لَكُمْ."],["1تس 5 : 17","صَلُّوا بِلاَ انْقِطَاعٍ."],["إش 41 : 10","لاَ تَخَفْ لأَنِّي مَعَكَ. لاَ تَتَلَفَّتْ لأَنِّي إِلهُكَ. قَدْ أَيَّدْتُكَ وَأَعَنْتُكَ وَعَضَدْتُكَ بِيَمِينِ بِرِّي."],["مت 11 : 28","تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ."],["يو 14 : 6","أَنَا هُوَ الطَّرِيقُ وَالْحَقُّ وَالْحَيَاةُ."],["رو 8 : 28","وَنَحْنُ نَعْلَمُ أَنَّ كُلَّ الأَشْيَاءِ تَعْمَلُ مَعًا لِلْخَيْرِ لِلَّذِينَ يُحِبُّونَ اللهَ."],["مز 46 : 1","اللهُ لَنَا مَلْجَأٌ وَقُوَّةٌ، عَوْنًا فِي الضِّيقَاتِ وُجِدَ شَدِيدًا."],["يش 1 : 9","تَشَدَّدْ وَتَشَجَّعْ. لاَ تَرْهَبْ وَلاَ تَرْتَعِبْ، لأَنَّ الرَّبَّ إِلهَكَ مَعَكَ حَيْثُمَا تَذْهَبُ."],["مز 27 : 1","الرَّبُّ نُورِي وَخَلاَصِي، مِمَّنْ أَخَافُ؟"],["1بط 5 : 7","مُلْقِينَ كُلَّ هَمِّكُمْ عَلَيْهِ لأَنَّهُ هُوَ يَعْتَنِي بِكُمْ."],["مت 5 : 16","فَلْيُضِئْ نُورُكُمْ هكَذَا قُدَّامَ النَّاسِ، لِكَيْ يَرَوْا أَعْمَالَكُمُ الْحَسَنَةَ وَيُمَجِّدُوا أَبَاكُمُ الَّذِي فِي السَّمَاوَاتِ."],["يو 8 : 12","أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ."],["مز 34 : 8","ذُوقُوا وَانْظُرُوا مَا أَطْيَبَ الرَّبَّ! طُوبَى لِلرَّجُلِ الْمُتَوَكِّلِ عَلَيْهِ."],["عب 13 : 8","يَسُوعُ الْمَسِيحُ هُوَ هُوَ أَمْسًا وَالْيَوْمَ وَإِلَى الأَبَدِ."],["1كو 13 : 13","أَمَّا الآنَ فَيَثْبُتُ: الإِيمَانُ وَالرَّجَاءُ وَالْمَحَبَّةُ، هذِهِ الثَّلاَثَةُ، وَلكِنَّ أَعْظَمَهُنَّ الْمَحَبَّةُ."],["كو 3 : 23","وَكُلُّ مَا فَعَلْتُمْ فَاعْمَلُوا مِنَ الْقَلْبِ، كَمَا لِلرَّبِّ لَيْسَ لِلنَّاسِ."],["مز 121 : 1-2","أَرْفَعُ عَيْنَيَّ إِلَى الْجِبَالِ مِنْ حَيْثُ يَأْتِي عَوْنِي. مَعُونَتِي مِنْ عِنْدِ الرَّبِّ صَانِعِ السَّمَاوَاتِ وَالأَرْضِ."],["مت 7 : 7","اسْأَلُوا تُعْطَوْا. اطْلُبُوا تَجِدُوا. اقْرَعُوا يُفْتَحْ لَكُمْ."],["مز 37 : 5","سَلِّمْ لِلرَّبِّ طَرِيقَكَ وَاتَّكِلْ عَلَيْهِ وَهُوَ يُجْرِي."],["2كو 12 : 9","تَكْفِيكَ نِعْمَتِي، لأَنَّ قُوَّتِي فِي الضَّعْفِ تُكْمَلُ."],["غل 6 : 9","فَلاَ نَفْشَلْ فِي عَمَلِ الْخَيْرِ، لأَنَّنَا سَنَحْصُدُ فِي وَقْتِهِ إِنْ كُنَّا لاَ نَكِلُّ."],["1يو 4 : 19","نَحْنُ نُحِبُّهُ لأَنَّهُ هُوَ أَحَبَّنَا أَوَّلاً."],["لو 1 : 37","لأَنَّهُ لَيْسَ شَيْءٌ غَيْرَ مُمْكِنٍ لَدَى اللهِ."],["رؤ 3 : 20","هَنَذَا وَاقِفٌ عَلَى الْبَابِ وَأَقْرَعُ. إِنْ سَمِعَ أَحَدٌ صَوْتِي وَفَتَحَ الْبَابَ أَدْخُلُ إِلَيْهِ."]];
+var V=[
+  ["مز 119 : 105","سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي."],
+  ["مز 23 : 1","الرَّبُّ رَاعِيَّ فَلاَ يُعْوِزُنِي شَيْءٌ."],
+  ["في 4 : 13","أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي."],
+  ["يو 3 : 16","لأَنَّهُ هكَذَا أَحَبَّ اللهُ الْعَالَمَ حَتَّى بَذَلَ ابْنَهُ الْوَحِيدَ، لِكَيْ لاَ يَهْلِكَ كُلُّ مَنْ يُؤْمِنُ بِهِ، بَلْ تَكُونُ لَهُ الْحَيَاةُ الأَبَدِيَّةُ."],
+  ["أم 3 : 5","تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لاَ تَعْتَمِدْ."],
+  ["مت 6 : 33","لكِنِ اطْلُبُوا أَوَّلاً مَلَكُوتَ اللهِ وَبِرَّهُ، وَهذِهِ كُلُّهَا تُزَادُ لَكُمْ."],
+  ["1تس 5 : 17","صَلُّوا بِلاَ انْقِطَاعٍ."],
+  ["إش 41 : 10","لاَ تَخَفْ لأَنِّي مَعَكَ. لاَ تَتَلَفَّتْ لأَنِّي إِلهُكَ. قَدْ أَيَّدْتُكَ وَأَعَنْتُكَ وَعَضَدْتُكَ بِيَمِينِ بِرِّي."],
+  ["مت 11 : 28","تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ."],
+  ["يو 14 : 6","أَنَا هُوَ الطَّرِيقُ وَالْحَقُّ وَالْحَيَاةُ."],
+  ["رو 8 : 28","وَنَحْنُ نَعْلَمُ أَنَّ كُلَّ الأَشْيَاءِ تَعْمَلُ مَعًا لِلْخَيْرِ لِلَّذِينَ يُحِبُّونَ اللهَ."],
+  ["مز 46 : 1","اللهُ لَنَا مَلْجَأٌ وَقُوَّةٌ، عَوْنًا فِي الضِّيقَاتِ وُجِدَ شَدِيدًا."],
+  ["يش 1 : 9","تَشَدَّدْ وَتَشَجَّعْ. لاَ تَرْهَبْ وَلاَ تَرْتَعِبْ، لأَنَّ الرَّبَّ إِلهَكَ مَعَكَ حَيْثُمَا تَذْهَبُ."],
+  ["مز 27 : 1","الرَّبُّ نُورِي وَخَلاَصِي، مِمَّنْ أَخَافُ؟"],
+  ["1بط 5 : 7","مُلْقِينَ كُلَّ هَمِّكُمْ عَلَيْهِ لأَنَّهُ هُوَ يَعْتَنِي بِكُمْ."],
+  ["مت 5 : 16","فَلْيُضِئْ نُورُكُمْ هكَذَا قُدَّامَ النَّاسِ، لِكَيْ يَرَوْا أَعْمَالَكُمُ الْحَسَنَةَ وَيُمَجِّدُوا أَبَاكُمُ الَّذِي فِي السَّمَاوَاتِ."],
+  ["يو 8 : 12","أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ."],
+  ["مز 34 : 8","ذُوقُوا وَانْظُرُوا مَا أَطْيَبَ الرَّبَّ! طُوبَى لِلرَّجُلِ الْمُتَوَكِّلِ عَلَيْهِ."],
+  ["عب 13 : 8","يَسُوعُ الْمَسِيحُ هُوَ هُوَ أَمْسًا وَالْيَوْمَ وَإِلَى الأَبَدِ."],
+  ["1كو 13 : 13","أَمَّا الآنَ فَيَثْبُتُ: الإِيمَانُ وَالرَّجَاءُ وَالْمَحَبَّةُ، هذِهِ الثَّلاَثَةُ، وَلكِنَّ أَعْظَمَهُنَّ الْمَحَبَّةُ."],
+  ["كو 3 : 23","وَكُلُّ مَا فَعَلْتُمْ فَاعْمَلُوا مِنَ الْقَلْبِ، كَمَا لِلرَّبِّ لَيْسَ لِلنَّاسِ."],
+  ["مز 121 : 1-2","أَرْفَعُ عَيْنَيَّ إِلَى الْجِبَالِ مِنْ حَيْثُ يَأْتِي عَوْنِي. مَعُونَتِي مِنْ عِنْدِ الرَّبِّ صَانِعِ السَّمَاوَاتِ وَالأَرْضِ."],
+  ["مت 7 : 7","اسْأَلُوا تُعْطَوْا. اطْلُبُوا تَجِدُوا. اقْرَعُوا يُفْتَحْ لَكُمْ."],
+  ["مز 37 : 5","سَلِّمْ لِلرَّبِّ طَرِيقَكَ وَاتَّكِلْ عَلَيْهِ وَهُوَ يُجْرِي."],
+  ["2كو 12 : 9","تَكْفِيكَ نِعْمَتِي، لأَنَّ قُوَّتِي فِي الضَّعْفِ تُكْمَلُ."],
+  ["غل 6 : 9","فَلاَ نَفْشَلْ فِي عَمَلِ الْخَيْرِ، لأَنَّنَا سَنَحْصُدُ فِي وَقْتِهِ إِنْ كُنَّا لاَ نَكِلُّ."],
+  ["1يو 4 : 19","نَحْنُ نُحِبُّهُ لأَنَّهُ هُوَ أَحَبَّنَا أَوَّلاً."],
+  ["لو 1 : 37","لأَنَّهُ لَيْسَ شَيْءٌ غَيْرَ مُمْكِنٍ لَدَى اللهِ."],
+  ["رؤ 3 : 20","هَنَذَا وَاقِفٌ عَلَى الْبَابِ وَأَقْرَعُ. إِنْ سَمِعَ أَحَدٌ صَوْتِي وَفَتَحَ الْبَابَ أَدْخُلُ إِلَيْهِ."],
+  ["مز 51 : 10","قَلْبًا نَقِيًّا اخْلُقْ فِيَّ يَا اَللهُ، وَرُوحًا مُسْتَقِيمًا جَدِّدْ فِي دَاخِلِي."],
+  ["مز 91 : 1-2","السَّاكِنُ فِي سِتْرِ الْعَلِيِّ، فِي ظِلِّ الْقَدِيرِ يَبِيتُ. أَقُولُ لِلرَّبِّ: مَلْجَإِي وَحِصْنِي. إِلهِي فَأَتَّكِلُ عَلَيْهِ."],
+  ["يو 16 : 33","فِي الْعَالَمِ سَيَكُونُ لَكُمْ ضِيقٌ، وَلكِنْ ثِقُوا: أَنَا قَدْ غَلَبْتُ الْعَالَمَ."],
+  ["رو 12 : 12","فَرِحِينَ فِي الرَّجَاءِ، صَابِرِينَ فِي الضِّيقِ، مُواظِبِينَ عَلَى الصَّلاَةِ."],
+  ["في 4 : 6","لاَ تَهْتَمُّوا بِشَيْءٍ، بَلْ فِي كُلِّ شَيْءٍ بِالصَّلاَةِ وَالدُّعَاءِ مَعَ الشُّكْرِ، لِتُعْلَمْ طِلْبَاتُكُمْ لَدَى اللهِ."],
+  ["مز 103 : 1","بَارِكِي يَا نَفْسِي الرَّبَّ، وَكُلُّ مَا فِي بَاطِنِي لِيُبَارِكِ اسْمَهُ الْقُدُّوسَ."],
+  ["مت 5 : 8","طُوبَى لِلأَنْقِيَاءِ الْقَلْبِ، لأَنَّهُمْ يُعَايِنُونَ اللهَ."],
+  ["يو 15 : 5","أَنَا الْكَرْمَةُ وَأَنْتُمُ الأَغْصَانُ. الَّذِي يَثْبُتُ فِيَّ وَأَنَا فِيهِ هذَا يَأْتِي بِثَمَرٍ كَثِيرٍ، لأَنَّكُمْ بِدُونِي لاَ تَقْدِرُونَ أَنْ تَفْعَلُوا شَيْئًا."],
+  ["يع 4 : 8","اقْتَرِبُوا إِلَى اللهِ فَيَقْتَرِبَ إِلَيْكُمْ."],
+  ["مز 27 : 14","انْتَظِرِ الرَّبَّ. لِيَتَشَدَّدْ وَلْيَتَشَجَّعْ قَلْبُكَ، وَانْتَظِرِ الرَّبَّ."],
+  ["1يو 1 : 9","إِنِ اعْتَرَفْنَا بِخَطَايَانَا فَهُوَ أَمِينٌ وَعَادِلٌ، حَتَّى يَغْفِرَ لَنَا خَطَايَانَا وَيُطَهِّرَنَا مِنْ كُلِّ إِثْمٍ."],
+  ["إش 40 : 31","وَأَمَّا مُنْتَظِرُو الرَّبِّ فَيُجَدِّدُونَ قُوَّةً. يَرْفَعُونَ أَجْنِحَةً كَالنُّسُورِ."],
+  ["مز 118 : 24","هذَا هُوَ الْيَوْمُ الَّذِي صَنَعُهُ الرَّبُّ، نَبْتَهِجُ وَنَفْرَحُ فِيهِ."],
+  ["لو 18 : 1","يَنْبَغِي أَنْ يُصَلَّى كُلَّ حِينٍ وَلاَ يُمَلَّ."],
+  ["مز 16 : 8","جَعَلْتُ الرَّبَّ أَمَامِي فِي كُلِّ حِينٍ، لأَنَّهُ عَنْ يَمِينِي فَلاَ أَتَزَعْزَعُ."],
+  ["مت 26 : 41","اسْهَرُوا وَصَلُّوا لِئَلاَّ تَدْخُلُوا فِي تَجْرِبَةٍ. أَمَّا الرُّوحُ فَنَشِيطٌ وَأَمَّا الْجَسَدُ فَضَعِيفٌ."],
+  ["أف 6 : 18","مُصَلِّينَ بِكُلِّ صَلاَةٍ وَطِلْبَةٍ كُلَّ وَقْتٍ فِي الرُّوحِ."],
+  ["مز 145 : 18","الرَّبُّ قَرِيبٌ لِكُلِّ الَّذِينَ يَدْعُونَهُ، الَّذِينَ يَدْعُونَهُ بِالْحَقِّ."],
+  ["1كو 16 : 13-14","اسْهَرُوا. اثْبُتُوا فِي الإِيمَانِ. كُونُوا رِجَالاً. تَقَوَّوْا. لِتَصِرْ كُلُّ أُمُورِكُمْ فِي مَحَبَّةٍ."],
+  ["مز 32 : 8","أُعَلِّمُكَ وَأُرْشِدُكَ الطَّرِيقَ الَّتِي تَسْلُكُهَا. أَنْصَحُكَ. عَيْنِي عَلَيْكَ."],
+  ["عب 4 : 16","فَلْنَتَقَدَّمْ بِثِقَةٍ إِلَى عَرْشِ النِّعْمَةِ لِكَيْ نَنَالَ رَحْمَةً وَنَجِدَ نِعْمَةً عَوْنًا فِي حِينِهِ."]
+];
+
 var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-var S={days:{},me:{}};
+var CM=['توت','بابه','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+var S={days:{},me:{},sac:{},cfg:{}};
 try{var r=localStorage.getItem('sn1');if(r)S=JSON.parse(r)}catch(e){}
-S.days=S.days||{};S.me=S.me||{};
-function save(){try{localStorage.setItem('sn1',JSON.stringify(S))}catch(e){}}
+S.days=S.days||{};S.me=S.me||{};S.sac=S.sac||{};S.cfg=S.cfg||{};
+
+var _st;function save(){clearTimeout(_st);_st=setTimeout(flush,400)}
+function flush(){clearTimeout(_st);try{localStorage.setItem('sn1',JSON.stringify(S))}catch(e){toast('تعذّر الحفظ على الجهاز ⚠️ صدّر نسخة احتياطية')}}
+window.addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.hidden)flush()});
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function waNum(n){var c=(n||'').replace(/[^0-9]/g,'');if(c.length<10)return '';if(c.indexOf('01')===0)c='2'+c;return c}
 function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function day(k){return S.days[k]||(S.days[k]={})}
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
-var now=new Date(),TK=key(now),off=0;
-var doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),vv=V[doy%V.length];
-$('#vref').textContent=vv[0];$('#vtxt').textContent='«'+vv[1]+'»';
-$('#tdate').textContent=DN[now.getDay()]+' '+now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(t._tm);t._tm=setTimeout(function(){t.hidden=true},2600)}
+
+// حساب التقويم القبطي بدقة
+function getCoptic(dt){
+  var y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();
+  var a=Math.floor((14-m)/12),y1=y+4800-a,m1=m+12*a-3;
+  var jdn=d+Math.floor((153*m1+2)/5)+365*y1+Math.floor(y1/4)-Math.floor(y1/100)+Math.floor(y1/400)-32045;
+  var epoch=1825030;
+  var days=jdn-epoch;
+  var cy=Math.floor((4*days+3)/1461)+1;
+  var doy=days-Math.floor(1461*(cy-1)/4);
+  var cm=Math.floor(doy/30);
+  var cd=(doy%30)+1;
+  return {d:cd,m:cm,mName:CM[cm],y:cy};
+}
+
+function copticEaster(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),dd=(d+e+114)%31+1;return new Date(y,m-1,dd+13)}
+function getLiturgicalNote(dt,cop){
+  var dow=dt.getDay(),t=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),D=864e5;
+  var E=copticEaster(dt.getFullYear()).getTime(),n=Math.round((t-E)/D);
+  if(cop.m===0&&cop.d===1)return '🎉 عيد النيروز (رأس السنة القبطية)';
+  if(cop.m===0&&cop.d>=17&&cop.d<=19)return '✝️ تذكار ظهور الصليب المجيد';
+  if(cop.m===3&&cop.d===29)return '🌟 عيد الميلاد المجيد';
+  if(cop.m===4&&cop.d===11)return '💧 عيد الغطاس المجيد';
+  if(cop.m===11&&cop.d===16)return '🎉 عيد إعلان صعود جسد السيدة العذراء';
+  if(n===0)return '🌅 عيد القيامة المجيد';
+  if(n>=-7&&n<0)return '🕯️ أسبوع الآلام';
+  if(n>=-55&&n<-7)return '🌿 الصوم الكبير';
+  if(n>=-69&&n<=-67)return '🐟 صوم يونان';
+  if(n>=1&&n<=49)return '🕊️ الخماسين المقدسة (لا صوم)';
+  if(n===39)return '☁️ عيد الصعود المجيد';
+  if(n>=50&&(cop.m===8||cop.m===9||(cop.m===10&&cop.d<=4)))return '🍞 صوم الرسل';
+  if(cop.m===10&&cop.d===5)return '🎉 عيد استشهاد الرسولين بطرس وبولس';
+  if(cop.m===11&&cop.d<=15)return '🌿 صوم السيدة العذراء مريم';
+  if((cop.m===2&&cop.d>=16)||cop.m===3)return '🕯️ صوم الميلاد المجيد'+(cop.m===3?' (شهر كيهك)':'');
+  if(dow===3||dow===5)return '🥖 صوم الأربعاء / الجمعة';
+  return '';
+}
+
+var now=new Date(),TK=key(now),off=0,vIdx=0;
+
+function initVerse(offset){
+  var doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+  vIdx=(doy+(offset||0))%V.length;
+  var vv=V[vIdx];
+  $('#vref').textContent=vv[0];
+  $('#vtxt').textContent='«'+vv[1]+'»';
+}
+
+function refreshHeaderDate(){
+  now=new Date();
+  var newTK=key(now);
+  var changed=(newTK!==TK);
+  TK=newTK;
+  ['#conf-d','#comm-d','#arch-d'].forEach(function(i){$(i).max=TK});
+  $('#tdate').textContent=DN[now.getDay()]+' '+now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+  var cop=getCoptic(now);
+  $('#cdate').textContent='📅 '+cop.d+' '+cop.mName+' '+cop.y+' ش';
+  var lit=getLiturgicalNote(now,cop);
+  $('#fast-badge').innerHTML=lit?('<span class="badge">'+lit+'</span>'):'';
+  if(changed){initVerse(0);today();if(!$('#p-week').hidden)week();}
+}
+
+// تحديث تلقائي عند منتصف الليل أو العودة للتطبيق
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshHeaderDate()});
+setInterval(refreshHeaderDate,60000);
+
+function best(){var b=0,c=0,p=null;Object.keys(S.days).filter(function(k){return done(k)==4}).sort().forEach(function(k){var q=k.split('-'),t=Date.UTC(+q[0],+q[1]-1,+q[2]);c=(p!==null&&t-p===864e5)?c+1:1;p=t;if(c>b)b=c});return b}
 function done(k){var d=S.days[k]||{};return (d.m?1:0)+(d.b?1:0)+(d.v?1:0)+(d.n?1:0)}
-function today(){var d=day(TK);$$('.row').forEach(function(b){b.classList.toggle('on',!!d[b.dataset.k]);b.querySelector('.box').textContent=d[b.dataset.k]?'✓':''});$('#ch').value=d.ch||'';$('#note').value=d.note||'';
- var n=done(TK);$('#bar1').style.width=(n/4*100)+'%';
- $('#msg').textContent=['ابدأ يومك مع الله، خطوة صغيرة تكفي.','بداية حلوة، كمّل!','نص اليوم مع ربنا، كمّل!','فاضل خطوة واحدة بس.','يوم كامل مع ربنا. ربنا يبارك حياتك!'][n];
- var s=0,c=new Date(now);if(done(key(c))<4)c.setDate(c.getDate()-1);
- while(done(key(c))==4){s++;c.setDate(c.getDate()-1)}
- $('#streak').textContent=s?('🔥 '+s+' يوم متتالي مكتمل'):'أكمل الأربع خانات النهارده وابدأ سلسلة أيام متتالية.'}
-function week(){var s=new Date(now);s.setDate(s.getDate()-((s.getDay()+2)%7)+off*7);var h='',t=0,e=new Date(s);
- for(var i=0;i<7;i++){var d=new Date(s);d.setDate(s.getDate()+i);e=d;var k=key(d),o=S.days[k]||{};
-  h+='<tr><td class="d'+(k==TK?' today':'')+'">'+DN[d.getDay()]+'<br><small style="color:var(--mute);font-weight:400">'+d.getDate()+'/'+(d.getMonth()+1)+'</small></td>';
-  ['m','v','n','b'].forEach(function(f){if(o[f])t++;h+='<td class="'+(k==TK?'today':'')+'"><button class="t'+(o[f]?' on':'')+'" data-d="'+k+'" data-f="'+f+'">'+(o[f]?'✓':'')+'</button></td>'});h+='</tr>'}
- $('#tb').innerHTML=h;$('#bar2').style.width=(t/28*100)+'%';
- $('#wrange').textContent=s.getDate()+'/'+(s.getMonth()+1)+' → '+e.getDate()+'/'+(e.getMonth()+1)+' · '+t+' من 28'}
+
+function renderSacraments(){
+  function fmt(iso){
+    if(!iso)return null;
+    var p=iso.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+    var diff=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-dt)/864e5);
+    var ago=diff===0?'النهارده':(diff===1?'امبارح':'منذ '+diff+' يوم');
+    return {txt:dt.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' ('+ago+')',diff:diff};
+  }
+  var c1=fmt(S.sac.conf),c2=fmt(S.sac.comm);
+  $('#conf-txt').textContent=c1?c1.txt:'لم يُسجّل بعد';
+  $('#comm-txt').textContent=c2?c2.txt:'لم يُسجّل بعد';
+  var alerts=[];
+  if(c1&&c1.diff>=40)alerts.push('<div class="alr urgent">🔔 تنبيه مهم: عدّى '+c1.diff+' يوم من غير اعتراف! ما تأجّلش أكتر، كلّم أب اعترافك النهارده.</div>');
+  else if(c1&&c1.diff>=30)alerts.push('<div class="alr warn">⏰ معاد الاعتراف: عدّى '+c1.diff+' يوم على آخر اعتراف. كلّم أبونا وحدّد ميعاد.</div>');
+  if(c2&&c2.diff>=7)alerts.push('<div class="alr">🕊️ عدّى '+c2.diff+' يوم على آخر تناول، استعد للتناول القادم.</div>');
+  var lb=S.cfg.lastBk?Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(S.cfg.lastBk))/864e5):null;
+  if(Object.keys(S.days).length>=7&&(lb===null||lb>=30))alerts.push('<div class="alr">💾 خد نسخة احتياطية من تبويب «بياناتي» عشان ما تضيعش بياناتك.</div>');
+  $('#sac-alert').innerHTML=alerts.join('');
+}
+function logSac(k,id,msg){var v=$(id).value||TK;if(v>TK){toast('التاريخ لسه ما جاش');return}if(!S.sac[k]||v>=S.sac[k])S.sac[k]=v;save();renderSacraments();$(id).value='';toast(msg)}
+$('#log-conf').onclick=function(){logSac('conf','#conf-d','تم تسجيل الاعتراف 🙏')};
+$('#log-comm').onclick=function(){logSac('comm','#comm-d','مبروك التناول! ربنا يثبتك ✝️')};
+
+function today(){
+  var d=day(TK);
+  $$('.row').forEach(function(b){
+    b.classList.toggle('on',!!d[b.dataset.k]);
+    b.querySelector('.box').textContent=d[b.dataset.k]?'✓':'';
+  });
+  $('#ch').value=d.ch||'';
+  $('#note').value=d.note||'';
+
+  var n=done(TK);
+  $('#dn').textContent=n+'/4';
+  $('#bar1').style.width=(n/4*100)+'%';
+  $('#msg').textContent=['ابدأ يومك مع الله، خطوة صغيرة تكفي.','بداية حلوة، كمّل!','نص اليوم مع ربنا، كمّل!','فاضل خطوة واحدة بس.','يوم كامل مع ربنا. ربنا يبارك حياتك!'][n];
+
+  var s=0,c=new Date(now);
+  if(done(key(c))<4)c.setDate(c.getDate()-1);
+  while(done(key(c))==4){s++;c.setDate(c.getDate()-1)}
+  var bs=best();$('#sn').textContent=s;$('#streak').textContent=bs?'أطول سلسلة: '+bs+' يوم':'أكمل الأربع خانات النهارده';
+  renderSacraments();
+}
+
+
+var FL={m:'باكر',v:'الغروب',n:'النوم',b:'الكتاب المقدس'};
+function week(){
+  var s=new Date(now);
+  s.setDate(s.getDate()-((s.getDay()+1)%7)+off*7);
+  var h='',t=0,e=new Date(s);
+  var todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<7;i++){
+    var d=new Date(s);d.setDate(s.getDate()+i);e=d;
+    var k=key(d),o=S.days[k]||{};
+    var isFuture=new Date(d.getFullYear(),d.getMonth(),d.getDate())>todayStart;
+    var hasNote=(o.ch||o.note)?' 📝':'';
+    h+='<tr><td class="d'+(k==TK?' today':'')+'" data-view="'+k+'">'+DN[d.getDay()]+hasNote+'<br><small style="color:var(--mute);font-weight:400">'+d.getDate()+'/'+(d.getMonth()+1)+'</small></td>';
+    ['m','v','n','b'].forEach(function(f){
+      if(o[f])t++;
+      h+='<td class="'+(k==TK?'today':'')+'"><button class="t'+(o[f]?' on':'')+'" data-d="'+k+'" data-f="'+f+'" aria-pressed="'+!!o[f]+'" aria-label="'+FL[f]+' '+k+'"'+(isFuture?' disabled title="يوم قادم"':'')+'>'+(o[f]?'✓':'')+'</button></td>';
+    });
+    h+='</tr>';
+  }
+  $('#tb').innerHTML=h;
+  $('#bar2').style.width=(t/28*100)+'%';
+  $('#wrange').textContent=s.getDate()+'/'+(s.getMonth()+1)+' → '+e.getDate()+'/'+(e.getMonth()+1)+' · '+t+' من 28';
+}
+
 $$('.row').forEach(function(b){b.onclick=function(){var d=day(TK);d[b.dataset.k]=!d[b.dataset.k];save();today()}});
 $('#ch').oninput=function(){day(TK).ch=this.value;save()};
 $('#note').oninput=function(){day(TK).note=this.value;save()};
-$('#tb').onclick=function(e){var b=e.target.closest('.t');if(!b)return;var d=day(b.dataset.d);d[b.dataset.f]=!d[b.dataset.f];save();week();today()};
-$('#nx').onclick=function(){off++;week()};$('#pv').onclick=function(){off--;week()};
-$$('[data-me]').forEach(function(i){i.value=S.me[i.dataset.me]||'';i.oninput=function(){S.me[i.dataset.me]=i.value;save()}});
+
+$('#tb').onclick=function(e){
+  var b=e.target.closest('.t');
+  if(b && !b.disabled && b.dataset.d<=TK){
+    var d=day(b.dataset.d);d[b.dataset.f]=!d[b.dataset.f];save();week();today();return;
+  }
+  var td=e.target.closest('td.d');
+  if(td){
+    var k=td.dataset.view,o=S.days[k]||{};
+    var p=k.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+    $('#m-title').textContent=DN[dt.getDay()]+' '+dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+    var prayers=[];
+    if(o.m)prayers.push('باكر');if(o.v)prayers.push('الغروب');if(o.n)prayers.push('النوم');
+    var html='<p><b>الصلوات:</b> '+(prayers.length?prayers.join('، '):'لا يوجد')+'</p>';
+    html+='<p><b>قراءة الكتاب المقدس:</b> '+(o.b?'نعم ✓':'لا')+'</p>';
+    html+='<label>الإصحاح</label><input id="m-ch"><label>الملاحظة الروحية</label><textarea id="m-note"></textarea>';
+    $('#m-body').innerHTML=html;
+    $('#m-ch').value=o.ch||'';$('#m-note').value=o.note||'';
+    $('#m-ch').oninput=function(){day(k).ch=this.value;save();if(k==TK)today()};
+    $('#m-note').oninput=function(){day(k).note=this.value;save();if(k==TK)today()};
+    if(k>TK){$('#m-ch').disabled=true;$('#m-note').disabled=true;$('#m-body').insertAdjacentHTML('afterbegin','<p style="color:var(--wine)">يوم قادم، لا يمكن التسجيل فيه.</p>')}
+    $('#modal').hidden=false;
+  }
+};
+$('#m-close').onclick=function(){$('#modal').hidden=true;week()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').hidden){$('#modal').hidden=true;week()}});
+$('#modal').onclick=function(e){if(e.target===this){this.hidden=true;week()}};
+
+$('#nx').onclick=function(){off++;week()};
+$('#pv').onclick=function(){off--;week()};
+
+// مشاركة التقرير الأسبوعي
+function weekTxt(){
+  var s=new Date(now);s.setDate(s.getDate()-((s.getDay()+1)%7)+off*7);
+  var prayers=0,bible=0,chapters=[];
+  for(var i=0;i<7;i++){
+    var d=new Date(s);d.setDate(s.getDate()+i);
+    var o=S.days[key(d)]||{};
+    if(o.m)prayers++;if(o.v)prayers++;if(o.n)prayers++;
+    if(o.b)bible++;
+    if(o.ch)chapters.push(o.ch);
+  }
+  var e=new Date(s);e.setDate(s.getDate()+6);
+  var txt='✝ *تقرير المتابعة الروحية (Spiritual Note)*\n';
+  if(S.me.name) txt+='👤 الاسم: '+S.me.name+'\n';
+  if(S.me.fam) txt+='⛪ الأسرة: '+S.me.fam+'\n';
+  txt+='📅 الفترة: '+s.getDate()+'/'+(s.getMonth()+1)+' إلى '+e.getDate()+'/'+(e.getMonth()+1)+'\n';
+  txt+='🙏 الصلوات: '+prayers+' من 21\n';
+  txt+='📖 قراءة الكتاب المقدس: '+bible+' من 7 أيام\n';
+  if(chapters.length) txt+='📑 الإصحاحات: '+chapters.join('، ')+'\n';
+  return txt;
+}
+$('#share-rep').onclick=function(){
+  var n=waNum(S.me.conf_mob);
+  if(!n){toast('اكتب موبايل أب الاعتراف في «بياناتي» الأول');return}
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(weekTxt()),'_blank','noopener');
+};
+$('#share-wa').onclick=function(){
+  var n=waNum(S.me.serv_mob);
+  if(!n){toast('اكتب موبايل خادم الأسرة في «بياناتي» الأول');return}
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(weekTxt()),'_blank','noopener');
+};
+
+// البيانات الشخصية + روابط واتساب
+function updateWA(){
+  function setWA(el,num){
+    var clean=waNum(num);
+    if(clean){
+      el.href='https://wa.me/'+clean;el.hidden=false;
+    }else{el.hidden=true;}
+  }
+  setWA($('#wa-serv'),S.me.serv_mob);
+  setWA($('#wa-conf'),S.me.conf_mob);
+}
+
+$$('[data-me]').forEach(function(i){
+  i.value=S.me[i.dataset.me]||'';
+  i.oninput=function(){S.me[i.dataset.me]=i.value;save();updateWA()};
+});
+updateWA();
+
 function lock(l){$$('[data-me]').forEach(function(i){i.readOnly=l});$('#edit').textContent=l?'تعديل البيانات':'حفظ البيانات'}
-var locked=Object.keys(S.me).some(function(k){return S.me[k]});lock(locked);
-$('#edit').onclick=function(){locked=!locked;lock(locked)};
-$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});['today','week','me'].forEach(function(t){$('#p-'+t).hidden=t!=b.dataset.t});if(b.dataset.t=='week')week();window.scrollTo(0,0)}});
-function setTh(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='dark'?'#1c1214':'#6b1a2a';$('#th').textContent=t=='dark'?'المظهر الفاتح':'المظهر الداكن'}
-document.addEventListener('contextmenu',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
-setTh('light');
+var locked=true;lock(true);
+$('#edit').onclick=function(){locked=!locked;lock(locked);if(locked)toast('تم حفظ البيانات ✓')};
+
+// الأرشيف
+var aN=20;
+function dayHtml(k){
+  var o=S.days[k]||{},p=k.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]),pr=[],cp=getCoptic(dt);
+  if(o.m)pr.push('باكر');if(o.v)pr.push('الغروب');if(o.n)pr.push('النوم');
+  return '<div class="big">'+DN[dt.getDay()]+' '+dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})+'</div><div class="coptic">'+cp.d+' '+cp.mName+' '+cp.y+' ش</div>'
+   +'<p style="margin:6px 0"><b>الصلوات:</b> '+(pr.length?pr.join('، '):'لا يوجد')+'</p>'
+   +'<p style="margin:6px 0"><b>قراءة الكتاب المقدس:</b> '+(o.b?'نعم ✓':'لا')+(o.ch?' ('+esc(o.ch)+')':'')+'</p>'
+   +'<p style="margin:6px 0"><b>الملاحظة الروحية:</b></p><div class="note-view">'+(o.note?esc(o.note):'لم تُكتب ملاحظة في هذا اليوم.')+'</div>';
+}
+function archDay(){var v=$('#arch-d').value;$('#arch-day').innerHTML=v?(v>TK?'<p>اختار تاريخ فات أو النهارده.</p>':'<div class="arch-item">'+dayHtml(v)+'</div>'):''}
+function arch(){
+  var ks=Object.keys(S.days).filter(function(k){var o=S.days[k];return k<=TK&&(o.ch||o.note)}).sort().reverse(),h='';
+  ks.slice(0,aN).forEach(function(k){h+='<div class="arch-item">'+dayHtml(k)+'</div>'});
+  $('#arch-list').innerHTML=h||'<p style="color:var(--mute)">لسه ما فيش ملاحظات مسجّلة.</p>';
+  $('#arch-more').hidden=ks.length<=aN;
+  archDay();
+}
+$('#arch-d').onchange=archDay;
+$('#arch-more').onclick=function(){aN+=20;arch()};
+
+// التبويبات
+$$('.tabs button').forEach(function(b){
+  b.onclick=function(){
+    $$('.tabs button').forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-current',x==b?'page':'false')});
+    ['today','week','arch','me'].forEach(function(t){$('#p-'+t).hidden=t!=b.dataset.t});
+    if(b.dataset.t=='week')week();
+    if(b.dataset.t=='arch')arch();
+    window.scrollTo(0,0);
+  };
+});
+
+// حفظ واستعادة الثيم في نفس مكانه
+function setTh(t){
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=t=='dark'?'#1c1214':'#6b1a2a';
+  $('#th').textContent=t=='dark'?'المظهر الفاتح':'المظهر الداكن';
+  S.cfg.theme=t;save();
+}
+var savedTh=S.cfg.theme||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+setTh(savedTh);
 $('#th').onclick=function(){setTh(document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark')};
+
+// التذكيرات (3 تذكيرات: وقت وتفعيل لكل واحد)
+var RM={m:{t:'09:00',b:'🌅 وقت صلاة باكر، ابدأ يومك مع ربنا 🙏'},v:{t:'17:00',b:'🌇 وقت صلاة الغروب 🙏'},n:{t:'21:00',b:'🌙 وقت صلاة النوم، اختم يومك مع ربنا 🙏'}};
+S.cfg.rem=S.cfg.rem||{};
+function rc(k){return S.cfg.rem[k]||(S.cfg.rem[k]={on:false,t:RM[k].t})}
+function renderRem(){$$('[data-rm]').forEach(function(r){var c=rc(r.dataset.rm),b=r.querySelector('button');r.querySelector('input').value=c.t;b.textContent=c.on?'مفعّل ✓':'متوقف';b.classList.toggle('on',!!c.on);b.setAttribute('aria-pressed',!!c.on)})}
+$$('[data-rm]').forEach(function(r){
+  var k=r.dataset.rm;
+  r.querySelector('input').onchange=function(){if(!this.value)return;var c=rc(k);c.t=this.value;c.last='';save();toast('تم تعديل وقت التذكير')};
+  r.querySelector('button').onclick=function(){
+    var c=rc(k);
+    if(c.on){c.on=false;save();renderRem();toast('تم إيقاف التذكير');return}
+    if(!('Notification' in window)){toast('المتصفح لا يدعم الإشعارات');return}
+    Notification.requestPermission().then(function(p){
+      if(p==='granted'){c.on=true;c.last='';save();renderRem();toast('تم تفعيل التذكير 🔔')}
+      else toast('اسمح بالإشعارات من إعدادات المتصفح')
+    });
+  };
+});
+renderRem();
+function notify(t,o){
+  function fb(){try{new Notification(t,o)}catch(e){}}
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){return r.showNotification(t,o)}).catch(fb);else fb();
+}
+function remTick(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  var d=new Date(),mins=d.getHours()*60+d.getMinutes();
+  ['m','v','n'].forEach(function(k){
+    var c=rc(k);if(!c.on||c.last===TK)return;
+    var p=c.t.split(':'),at=(+p[0])*60+(+p[1]);
+    if(mins<at||mins>at+30)return;
+    c.last=TK;save();
+    if((S.days[TK]||{})[k])return;
+    notify('✝ Spiritual Note',{body:RM[k].b,icon:'icon-192.png',tag:'sn-'+k});
+  });
+}
+setInterval(remTick,30000);remTick();
+
+// النسخ الاحتياطي والاستعادة
+$('#exp-btn').onclick=function(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='spiritual-note-backup-'+TK+'.json';
+  S.cfg.lastBk=TK;flush();a.click();
+  toast('تم تحميل ملف النسخة الاحتياطية 💾');
+};
+$('#imp-btn').onclick=function(){$('#imp-file').click()};
+$('#imp-file').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var data=JSON.parse(rd.result);
+      if(!data||typeof data.days!=='object'||Array.isArray(data.days)) throw 1;
+      if(!confirm('استعادة النسخة؟ هتتدمج مع بياناتك الحالية، وأي يوم موجود في الملف هيحل محل نفس اليوم عندك.')){e.target.value='';return}
+      Object.keys(data.days).forEach(function(k){if(data.days[k]&&typeof data.days[k]==='object')S.days[k]=data.days[k]});
+      ['me','sac'].forEach(function(g){if(data[g]&&typeof data[g]==='object')Object.keys(data[g]).forEach(function(k){S[g][k]=data[g][k]})});
+      flush();location.reload();
+    }catch(err){toast('ملف النسخة الاحتياطية غير صالح ❌');}
+  };
+  rd.readAsText(f);
+};
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+refreshHeaderDate();
+initVerse(0);
 today();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
