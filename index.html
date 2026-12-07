@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spiritual Note</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6b1a2a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f1e6;--card:#fffdf8;--ink:#2b1a1d;--mute:#7a6a66;--wine:#6b1a2a;--gold:#b8891a;--line:#e3d6bf;--ok:#2f6b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,6 +49,9 @@ td.today{background:rgba(184,137,26,.12)}
 .credit{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
 .big{font-size:15px;font-weight:700;color:var(--wine)}
 [hidden]{display:none!important}
+input[readonly]{opacity:.75;border-style:dashed}
+.thb{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+:root[data-theme="dark"] .eph{background:#4a1520}
 </style>
 </head>
 <body>
@@ -85,7 +92,8 @@ td.today{background:rgba(184,137,26,.12)}
     <label>موبايل</label><input data-me="mob" inputmode="tel">
     <label>السنة الدراسية أو الوظيفة</label><input data-me="job">
     <label>العنوان</label><input data-me="addr">
-    <button class="btn" id="reset" style="margin-top:14px">مسح كل البيانات</button>
+    <button class="btn" id="th" style="margin-top:14px;display:block;width:100%">المظهر الداكن</button>
+    <button class="btn" id="edit" style="margin-top:10px;display:block;width:100%">تعديل البيانات</button>
     <div class="credit">تم إنشاؤه بواسطة مدرسة آرشي انجيلوس للألحان واللغة القبطية<br>كنيسة السيدة العذراء مريم ورئيس الملائكة الجليل ميخائيل والشهيد ونس بالخصوص<br>تحت إشراف الآباء: أبونا أيوب عبيد، أبونا يونان أرتين، أبونا داود</div>
   </div>
 </section>
@@ -129,9 +137,15 @@ $('#note').oninput=function(){day(TK).note=this.value;save()};
 $('#tb').onclick=function(e){var b=e.target.closest('.t');if(!b)return;var d=day(b.dataset.d);d[b.dataset.f]=!d[b.dataset.f];save();week();today()};
 $('#nx').onclick=function(){off++;week()};$('#pv').onclick=function(){off--;week()};
 $$('[data-me]').forEach(function(i){i.value=S.me[i.dataset.me]||'';i.oninput=function(){S.me[i.dataset.me]=i.value;save()}});
-$('#reset').onclick=function(){if(this.dataset.s){S={days:{},me:{}};save();location.reload()}else{this.dataset.s=1;this.textContent='اضغط تاني للتأكيد: هيتمسح كل حاجة'}};
+function lock(l){$$('[data-me]').forEach(function(i){i.readOnly=l});$('#edit').textContent=l?'تعديل البيانات':'حفظ البيانات'}
+var locked=Object.keys(S.me).some(function(k){return S.me[k]});lock(locked);
+$('#edit').onclick=function(){locked=!locked;lock(locked)};
 $$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});['today','week','me'].forEach(function(t){$('#p-'+t).hidden=t!=b.dataset.t});if(b.dataset.t=='week')week();window.scrollTo(0,0)}});
+function setTh(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=='dark'?'#1c1214':'#6b1a2a';$('#th').textContent=t=='dark'?'المظهر الفاتح':'المظهر الداكن'}
+setTh('light');
+$('#th').onclick=function(){setTh(document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark')};
 today();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
