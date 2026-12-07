@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.spiritual_note_kappa.twa",
+        "sha256_cert_fingerprints": ["63:BF:97:FF:FF:3B:B3:E3:FD:7D:9A:30:44:AD:FA:5D:8A:32:A2:5A:42:BE:DC:F2:99:C6:39:E2:B1:83:D5:3F"]
+      }
+    }]
