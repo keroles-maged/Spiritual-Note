@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiritual Note</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e6;--card:#fffdf8;--ink:#2b1a1d;--mute:#7a6a66;--wine:#6b1a2a;--gold:#b8891a;--line:#e3d6bf;--ok:#2f6b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93}}
+:root[data-theme="dark"]{--bg:#1c1214;--card:#271a1d;--ink:#f3e9dd;--mute:#b3a29b;--wine:#e0a3ae;--gold:#e0b84a;--line:#42302f;--ok:#7fcf93}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7;max-width:640px;margin:0 auto;padding:14px 14px 90px}
+h1{font-family:Amiri,serif;font-size:30px;margin:6px 0 0;color:var(--wine);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:13px;margin:0 0 12px}
+.eph{background:var(--wine);color:#fff;border-radius:14px;padding:14px 16px;text-align:center;font-family:Amiri,serif;font-size:19px;border:2px solid var(--gold)}
+.eph small{display:block;font-family:Cairo,sans-serif;font-size:12px;opacity:.85}
+:root[data-theme="dark"] .eph,.eph{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .eph{background:#4a1520}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.verse{font-family:Amiri,serif;font-size:21px;line-height:1.9}
+.ref{color:var(--gold);font-weight:700;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;background:transparent;width:100%;font:inherit;color:inherit;text-align:right}
+.row .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--gold);display:grid;place-items:center;font-size:16px;flex:none}
+.row.on{border-color:var(--ok)}.row.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px}
+label{font-size:13px;color:var(--mute);display:block;margin-top:10px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:4px}
+.tabs button{flex:1;max-width:150px;border:0;background:transparent;font:inherit;color:var(--mute);padding:6px 4px;border-radius:10px;font-size:13px}
+.tabs button.on{color:var(--wine);background:var(--bg);font-weight:700}
+.tabs span{display:block;font-size:20px;line-height:1.2}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:330px;text-align:center}
+th,td{border:1px solid var(--line);padding:6px 4px;font-size:13px}
+th{color:var(--wine)}
+td.d{text-align:right;font-weight:600;white-space:nowrap}
+td.today{background:rgba(184,137,26,.12)}
+.t{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:#fff;font-size:16px}
+.t.on{background:var(--ok);border-color:var(--ok)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav button,.btn{border:1px solid var(--wine);background:transparent;color:var(--wine);border-radius:10px;padding:6px 12px;font:inherit}
+.credit{font-size:11px;color:var(--mute);text-align:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.big{font-size:15px;font-weight:700;color:var(--wine)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>✝ Spiritual Note</h1>
+<p class="sub">نوتة الصلاة وقراءة الكتاب المقدس</p>
+<div class="eph">«فَانْظُرُوا كَيْفَ تَسْلُكُونَ بِالتَّدْقِيقِ، لاَ كَجُهَلاَءَ بَلْ كَحُكَمَاءَ»<small>أف 5 : 15</small></div>
+
+<section id="p-today">
+  <div class="card"><div class="ref">آية اليوم · <span id="vref"></span></div><div class="verse" id="vtxt"></div></div>
+  <div class="card"><div class="big" id="tdate"></div>
+    <button class="row" data-k="m"><span class="box"></span>صلّيت صلاة باكر</button>
+    <button class="row" data-k="v"><span class="box"></span>صلّيت صلاة الغروب</button>
+    <button class="row" data-k="n"><span class="box"></span>صلّيت صلاة النوم</button>
+    <button class="row" data-k="b"><span class="box"></span>قرأت من الكتاب المقدس</button>
+    <label>قرأت إصحاح / فصل</label><input id="ch" placeholder="مثال: يوحنا 3">
+    <label>ملاحظة روحية أو طلبة</label><textarea id="note" rows="3" placeholder="اكتب اللي لمس قلبك النهارده"></textarea>
+  </div>
+  <div class="card"><div class="big" id="msg"></div><div class="bar"><i id="bar1"></i></div><div id="streak" style="font-size:13px;color:var(--mute)"></div></div>
+</section>
+
+<section id="p-week" hidden>
+  <div class="card">
+    <div class="nav"><button id="nx">‹ الأسبوع اللي بعده</button><button id="pv">الأسبوع اللي فات ›</button></div>
+    <div class="big" id="wrange" style="text-align:center;margin-top:8px"></div>
+    <div class="bar"><i id="bar2"></i></div>
+    <div class="wrap"><table><thead><tr><th>اليوم</th><th>🌅 باكر</th><th>🌇 الغروب</th><th>🌙 النوم</th><th>📖 الكتاب</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</section>
+
+<section id="p-me" hidden>
+  <div class="card"><div class="big">البيانات الشخصية</div>
+    <label>الاسم</label><input data-me="name">
+    <label>اسم الأسرة</label><input data-me="fam">
+    <label>خادم الأسرة</label><input data-me="serv">
+    <label>أب الاعتراف</label><input data-me="conf">
+    <label>تاريخ الميلاد</label><input data-me="bd" placeholder="يوم / شهر / سنة">
+    <label>تليفون</label><input data-me="tel" inputmode="tel">
+    <label>موبايل</label><input data-me="mob" inputmode="tel">
+    <label>السنة الدراسية أو الوظيفة</label><input data-me="job">
+    <label>العنوان</label><input data-me="addr">
+    <button class="btn" id="reset" style="margin-top:14px">مسح كل البيانات</button>
+    <div class="credit">تم إنشاؤه بواسطة مدرسة آرشي انجيلوس للألحان واللغة القبطية<br>كنيسة السيدة العذراء مريم ورئيس الملائكة الجليل ميخائيل والشهيد ونس بالخصوص<br>تحت إشراف الآباء: أبونا أيوب عبيد، أبونا يونان أرتين، أبونا داود</div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button data-t="today" class="on"><span>🕊️</span>النهارده</button>
+  <button data-t="week"><span>📅</span>الجدول</button>
+  <button data-t="me"><span>👤</span>بياناتي</button>
+</nav>
+
+<script>
+var V=[["مز 119 : 105","سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي."],["مز 23 : 1","الرَّبُّ رَاعِيَّ فَلاَ يُعْوِزُنِي شَيْءٌ."],["في 4 : 13","أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي."],["يو 3 : 16","لأَنَّهُ هكَذَا أَحَبَّ اللهُ الْعَالَمَ حَتَّى بَذَلَ ابْنَهُ الْوَحِيدَ، لِكَيْ لاَ يَهْلِكَ كُلُّ مَنْ يُؤْمِنُ بِهِ، بَلْ تَكُونُ لَهُ الْحَيَاةُ الأَبَدِيَّةُ."],["أم 3 : 5","تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لاَ تَعْتَمِدْ."],["مت 6 : 33","لكِنِ اطْلُبُوا أَوَّلاً مَلَكُوتَ اللهِ وَبِرَّهُ، وَهذِهِ كُلُّهَا تُزَادُ لَكُمْ."],["1تس 5 : 17","صَلُّوا بِلاَ انْقِطَاعٍ."],["إش 41 : 10","لاَ تَخَفْ لأَنِّي مَعَكَ. لاَ تَتَلَفَّتْ لأَنِّي إِلهُكَ. قَدْ أَيَّدْتُكَ وَأَعَنْتُكَ وَعَضَدْتُكَ بِيَمِينِ بِرِّي."],["مت 11 : 28","تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ."],["يو 14 : 6","أَنَا هُوَ الطَّرِيقُ وَالْحَقُّ وَالْحَيَاةُ."],["رو 8 : 28","وَنَحْنُ نَعْلَمُ أَنَّ كُلَّ الأَشْيَاءِ تَعْمَلُ مَعًا لِلْخَيْرِ لِلَّذِينَ يُحِبُّونَ اللهَ."],["مز 46 : 1","اللهُ لَنَا مَلْجَأٌ وَقُوَّةٌ، عَوْنًا فِي الضِّيقَاتِ وُجِدَ شَدِيدًا."],["يش 1 : 9","تَشَدَّدْ وَتَشَجَّعْ. لاَ تَرْهَبْ وَلاَ تَرْتَعِبْ، لأَنَّ الرَّبَّ إِلهَكَ مَعَكَ حَيْثُمَا تَذْهَبُ."],["مز 27 : 1","الرَّبُّ نُورِي وَخَلاَصِي، مِمَّنْ أَخَافُ؟"],["1بط 5 : 7","مُلْقِينَ كُلَّ هَمِّكُمْ عَلَيْهِ لأَنَّهُ هُوَ يَعْتَنِي بِكُمْ."],["مت 5 : 16","فَلْيُضِئْ نُورُكُمْ هكَذَا قُدَّامَ النَّاسِ، لِكَيْ يَرَوْا أَعْمَالَكُمُ الْحَسَنَةَ وَيُمَجِّدُوا أَبَاكُمُ الَّذِي فِي السَّمَاوَاتِ."],["يو 8 : 12","أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ."],["مز 34 : 8","ذُوقُوا وَانْظُرُوا مَا أَطْيَبَ الرَّبَّ! طُوبَى لِلرَّجُلِ الْمُتَوَكِّلِ عَلَيْهِ."],["عب 13 : 8","يَسُوعُ الْمَسِيحُ هُوَ هُوَ أَمْسًا وَالْيَوْمَ وَإِلَى الأَبَدِ."],["1كو 13 : 13","أَمَّا الآنَ فَيَثْبُتُ: الإِيمَانُ وَالرَّجَاءُ وَالْمَحَبَّةُ، هذِهِ الثَّلاَثَةُ، وَلكِنَّ أَعْظَمَهُنَّ الْمَحَبَّةُ."],["كو 3 : 23","وَكُلُّ مَا فَعَلْتُمْ فَاعْمَلُوا مِنَ الْقَلْبِ، كَمَا لِلرَّبِّ لَيْسَ لِلنَّاسِ."],["مز 121 : 1-2","أَرْفَعُ عَيْنَيَّ إِلَى الْجِبَالِ مِنْ حَيْثُ يَأْتِي عَوْنِي. مَعُونَتِي مِنْ عِنْدِ الرَّبِّ صَانِعِ السَّمَاوَاتِ وَالأَرْضِ."],["مت 7 : 7","اسْأَلُوا تُعْطَوْا. اطْلُبُوا تَجِدُوا. اقْرَعُوا يُفْتَحْ لَكُمْ."],["مز 37 : 5","سَلِّمْ لِلرَّبِّ طَرِيقَكَ وَاتَّكِلْ عَلَيْهِ وَهُوَ يُجْرِي."],["2كو 12 : 9","تَكْفِيكَ نِعْمَتِي، لأَنَّ قُوَّتِي فِي الضَّعْفِ تُكْمَلُ."],["غل 6 : 9","فَلاَ نَفْشَلْ فِي عَمَلِ الْخَيْرِ، لأَنَّنَا سَنَحْصُدُ فِي وَقْتِهِ إِنْ كُنَّا لاَ نَكِلُّ."],["1يو 4 : 19","نَحْنُ نُحِبُّهُ لأَنَّهُ هُوَ أَحَبَّنَا أَوَّلاً."],["لو 1 : 37","لأَنَّهُ لَيْسَ شَيْءٌ غَيْرَ مُمْكِنٍ لَدَى اللهِ."],["رؤ 3 : 20","هَنَذَا وَاقِفٌ عَلَى الْبَابِ وَأَقْرَعُ. إِنْ سَمِعَ أَحَدٌ صَوْتِي وَفَتَحَ الْبَابَ أَدْخُلُ إِلَيْهِ."]];
+var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var S={days:{},me:{}};
+try{var r=localStorage.getItem('sn1');if(r)S=JSON.parse(r)}catch(e){}
+S.days=S.days||{};S.me=S.me||{};
+function save(){try{localStorage.setItem('sn1',JSON.stringify(S))}catch(e){}}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function day(k){return S.days[k]||(S.days[k]={})}
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+var now=new Date(),TK=key(now),off=0;
+var doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),vv=V[doy%V.length];
+$('#vref').textContent=vv[0];$('#vtxt').textContent='«'+vv[1]+'»';
+$('#tdate').textContent=DN[now.getDay()]+' '+now.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+function done(k){var d=S.days[k]||{};return (d.m?1:0)+(d.b?1:0)+(d.v?1:0)+(d.n?1:0)}
+function today(){var d=day(TK);$$('.row').forEach(function(b){b.classList.toggle('on',!!d[b.dataset.k]);b.querySelector('.box').textContent=d[b.dataset.k]?'✓':''});$('#ch').value=d.ch||'';$('#note').value=d.note||'';
+ var n=done(TK);$('#bar1').style.width=(n/4*100)+'%';
+ $('#msg').textContent=['ابدأ يومك مع الله، خطوة صغيرة تكفي.','بداية حلوة، كمّل!','نص اليوم مع ربنا، كمّل!','فاضل خطوة واحدة بس.','يوم كامل مع ربنا. ربنا يبارك حياتك!'][n];
+ var s=0,c=new Date(now);if(done(key(c))<4)c.setDate(c.getDate()-1);
+ while(done(key(c))==4){s++;c.setDate(c.getDate()-1)}
+ $('#streak').textContent=s?('🔥 '+s+' يوم متتالي مكتمل'):'أكمل الأربع خانات النهارده وابدأ سلسلة أيام متتالية.'}
+function week(){var s=new Date(now);s.setDate(s.getDate()-((s.getDay()+2)%7)+off*7);var h='',t=0,e=new Date(s);
+ for(var i=0;i<7;i++){var d=new Date(s);d.setDate(s.getDate()+i);e=d;var k=key(d),o=S.days[k]||{};
+  h+='<tr><td class="d'+(k==TK?' today':'')+'">'+DN[d.getDay()]+'<br><small style="color:var(--mute);font-weight:400">'+d.getDate()+'/'+(d.getMonth()+1)+'</small></td>';
+  ['m','v','n','b'].forEach(function(f){if(o[f])t++;h+='<td class="'+(k==TK?'today':'')+'"><button class="t'+(o[f]?' on':'')+'" data-d="'+k+'" data-f="'+f+'">'+(o[f]?'✓':'')+'</button></td>'});h+='</tr>'}
+ $('#tb').innerHTML=h;$('#bar2').style.width=(t/28*100)+'%';
+ $('#wrange').textContent=s.getDate()+'/'+(s.getMonth()+1)+' → '+e.getDate()+'/'+(e.getMonth()+1)+' · '+t+' من 28'}
+$$('.row').forEach(function(b){b.onclick=function(){var d=day(TK);d[b.dataset.k]=!d[b.dataset.k];save();today()}});
+$('#ch').oninput=function(){day(TK).ch=this.value;save()};
+$('#note').oninput=function(){day(TK).note=this.value;save()};
+$('#tb').onclick=function(e){var b=e.target.closest('.t');if(!b)return;var d=day(b.dataset.d);d[b.dataset.f]=!d[b.dataset.f];save();week();today()};
+$('#nx').onclick=function(){off++;week()};$('#pv').onclick=function(){off--;week()};
+$$('[data-me]').forEach(function(i){i.value=S.me[i.dataset.me]||'';i.oninput=function(){S.me[i.dataset.me]=i.value;save()}});
+$('#reset').onclick=function(){if(this.dataset.s){S={days:{},me:{}};save();location.reload()}else{this.dataset.s=1;this.textContent='اضغط تاني للتأكيد: هيتمسح كل حاجة'}};
+$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x==b)});['today','week','me'].forEach(function(t){$('#p-'+t).hidden=t!=b.dataset.t});if(b.dataset.t=='week')week();window.scrollTo(0,0)}});
+today();
+</script>
+</body>
+</html>
