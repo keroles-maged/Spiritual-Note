@@ -61,10 +61,11 @@ td.today{background:rgba(184,137,26,.12)}
 .big{font-size:15px;font-weight:700;color:var(--wine)}
 .coptic{font-size:14px;color:var(--gold);font-weight:600;margin-top:2px}
 .badge{display:inline-block;background:rgba(184,137,26,.15);color:var(--wine);border:1px solid var(--gold);border-radius:8px;padding:2px 8px;font-size:12px;margin-top:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
 .stat-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .stat-box b{display:block;color:var(--wine);font-size:14px}
 .stat-box small{color:var(--mute);font-size:13px;display:block;margin:2px 0 6px}
+.grid2>*{min-width:0}.stat-box input[type=date]{min-width:0;font-size:14px;padding:8px 6px;text-align:center}
 .field-row{display:flex;gap:6px;align-items:center}
 .field-row input{flex:1}
 .wa-btn{margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--ok);color:var(--ok);background:transparent;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
@@ -374,7 +375,9 @@ function renderSacraments(){
   var alerts=[];
   if(c1&&c1.diff>=40)alerts.push('<div class="alr urgent">🔔 تنبيه مهم: عدّى '+c1.diff+' يوم من غير اعتراف! ما تأجّلش أكتر، كلّم أب اعترافك النهارده.</div>');
   else if(c1&&c1.diff>=30)alerts.push('<div class="alr warn">⏰ معاد الاعتراف: عدّى '+c1.diff+' يوم على آخر اعتراف. كلّم أبونا وحدّد ميعاد.</div>');
-  if(c2&&c2.diff>=7)alerts.push('<div class="alr">🕊️ عدّى '+c2.diff+' يوم على آخر تناول، استعد للتناول القادم.</div>');
+  if(c2&&c2.diff>=15)alerts.push('<div class="alr urgent">🔔 تنبيه مهم: عدّى '+c2.diff+' يوم من غير تناول! ما تأجّلش أكتر.</div>');
+  else if(c2&&c2.diff===14)alerts.push('<div class="alr urgent">🔔 تنبيه مهم: عدّى أسبوعين من غير تناول! ما تأجّلش أكتر.</div>');
+  else if(c2&&c2.diff>=7)alerts.push('<div class="alr warn">⏰ معاد التناول: عدّى '+c2.diff+' يوم على آخر تناول. استعد للتناول القادم.</div>');
   var lb=S.cfg.lastBk?Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(S.cfg.lastBk))/864e5):null;
   if(Object.keys(S.days).length>=7&&(lb===null||lb>=30))alerts.push('<div class="alr">💾 خد نسخة احتياطية من تبويب «بياناتي» عشان ما تضيعش بياناتك.</div>');
   $('#sac-alert').innerHTML=alerts.join('');
